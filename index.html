@@ -3,75 +3,120 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1118">
 <title>Secure Chat</title>
 <style>
-:root{--bg:#0f1720;--pn:#17212d;--ln:#2a3646;--tx:#e8e4da;--mu:#8a97a8;--me:#2f6f6b;--th:#26313f;--ac:#e0b252;--rd:#d96b5f}
-*{box-sizing:border-box}
+:root{--bg:#0b1118;--sf:#121b25;--sf2:#18232f;--ln:#1f2c3a;--tx:#e9eef2;--mu:#8596a8;--ac:#35c2a1;--ac2:#1f8f9a;--rd:#ef6f61;--seen:#6fe3ff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0}
-body{background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,"Noto Sans Bengali",sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+body{background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Noto Sans Bengali",sans-serif}
 [hidden]{display:none!important}
-main{height:100%;display:flex;flex-direction:column;max-width:560px;margin:0 auto}
-#auth{justify-content:center;padding:24px;gap:12px}
-h1{font-size:1.6rem;margin:0 0 4px}
-p.s{color:var(--mu);margin:0 0 8px}
-input{width:100%;background:var(--pn);color:var(--tx);border:1px solid var(--ln);border-radius:8px;padding:12px;font:inherit}
-input:focus,button:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
-button{font:inherit;border:0;border-radius:8px;padding:12px 16px;background:var(--me);color:#fff;cursor:pointer}
-button.g{background:var(--pn);border:1px solid var(--ln);color:var(--tx)}
-button:disabled{opacity:.5}
+button,input,textarea{font:inherit;color:inherit}
+button{border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.btn{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#04201a;font-weight:600;border-radius:12px;padding:12px 18px}
+.btn.g{background:var(--sf2);color:var(--tx);font-weight:500;border:1px solid var(--ln)}
+.btn:disabled{opacity:.5}
+.in-f{width:100%;background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:13px 14px;outline:0}
+.in-f:focus{border-color:var(--ac)}
+#auth{min-height:100%;display:grid;place-items:center;padding:20px;background:radial-gradient(600px 400px at 50% -10%,#143a3c 0,transparent 70%)}
+.card{width:100%;max-width:400px;background:var(--sf);border:1px solid var(--ln);border-radius:20px;padding:28px 24px;display:flex;flex-direction:column;gap:12px;box-shadow:0 20px 60px #0008}
+.logo{width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,var(--ac),var(--ac2));display:grid;place-items:center;font-size:26px}
+h1{margin:6px 0 0;font-size:1.5rem}
+.mu{color:var(--mu);margin:0;font-size:.92rem}
+#er{color:var(--rd);margin:0;min-height:1.3em;font-size:.92rem}
 .row{display:flex;gap:8px}
-#er{color:var(--rd);min-height:1.4em;margin:0}
-header{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--ln)}
-header b{flex:1;overflow:hidden;text-overflow:ellipsis}
-#st{color:var(--mu);font-size:.85rem}
-#list{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
-.c{text-align:left;background:var(--pn);border:1px solid var(--ln);color:var(--tx);display:flex;justify-content:space-between}
-.c i{color:var(--ac);font-style:normal}
-.empty{color:var(--mu);text-align:center;margin-top:40px}
-#msgs{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:6px}
-.m{max-width:80%;padding:8px 12px;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere}
-.in{background:var(--th);align-self:flex-start}
-.out{background:var(--me);align-self:flex-end}
-.sy{align-self:center;color:var(--mu);font-size:.85rem;text-align:center}
-#code{color:var(--ac);font-size:.8rem;padding:6px 12px;border-bottom:1px solid var(--ln)}
-footer{padding:10px;border-top:1px solid var(--ln)}
+#app{height:100dvh;display:flex;max-width:1180px;margin:0 auto;background:var(--bg);padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+#side{width:100%;display:flex;flex-direction:column;min-width:0;background:var(--sf);border-right:1px solid var(--ln)}
+#pane{display:none;flex:1;min-width:0;flex-direction:column}
+#app.chatting #side{display:none}
+#app.chatting #pane{display:flex}
+@media(min-width:760px){
+  #side{width:340px;flex:none}
+  #pane,#app.chatting #side{display:flex}
+  #bk{display:none}
+}
+.top{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--ln);min-height:64px}
+.top .mid{flex:1;min-width:0}
+.top b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.top small{color:var(--mu);font-size:.8rem}
+.ic{background:transparent;width:40px;height:40px;border-radius:12px;font-size:18px;color:var(--tx)}
+.ic:hover{background:var(--sf2)}
+.av{width:42px;height:42px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:700;color:#fff}
+.on-line{color:var(--ac)!important}
+.ty{color:var(--ac)!important}
+#new{padding:12px 14px;display:flex;gap:8px}
+#er2{color:var(--rd);margin:0 14px 6px;font-size:.88rem;min-height:1.2em}
+#list{flex:1;overflow:auto;padding:0 8px 8px}
+.ci{width:100%;display:flex;align-items:center;gap:12px;padding:10px;border-radius:14px;background:transparent;text-align:left}
+.ci:hover,.ci.on{background:var(--sf2)}
+.ci .mid{flex:1;min-width:0}
+.ci b,.ci span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ci span{color:var(--mu);font-size:.88rem}
+.ci em{background:var(--ac);color:#04201a;font-style:normal;font-size:.75rem;font-weight:700;min-width:22px;height:22px;border-radius:11px;display:grid;place-items:center;padding:0 6px}
+.empty{color:var(--mu);text-align:center;padding:40px 20px}
+#ph{flex:1;display:grid;place-items:center;text-align:center;color:var(--mu);padding:20px}
+#chat{flex:1;display:flex;flex-direction:column;min-height:0}
+#code{padding:8px 14px;background:var(--sf2);border-bottom:1px solid var(--ln);font-size:.82rem;color:#e0b252}
+#msgs{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:4px;background:linear-gradient(180deg,var(--bg),#0d151d)}
+.m{max-width:min(78%,520px);padding:8px 12px 6px;border-radius:18px;white-space:pre-wrap;overflow-wrap:anywhere;position:relative}
+.m small{display:block;text-align:right;font-size:.7rem;opacity:.75;margin-top:2px}
+.m small.seen{color:var(--seen);opacity:1}
+.in{background:var(--sf2);align-self:flex-start;border-bottom-left-radius:6px}
+.out{background:linear-gradient(135deg,#1f8a77,#1a6f80);align-self:flex-end;border-bottom-right-radius:6px}
+.sy{align-self:center;color:var(--mu);font-size:.82rem;padding:4px 10px}
+#comp{display:flex;align-items:flex-end;gap:8px;padding:10px 12px;border-top:1px solid var(--ln);background:var(--sf)}
+#t{flex:1;resize:none;max-height:120px;border-radius:20px;padding:11px 16px;line-height:1.4}
+#sd{width:46px;height:46px;border-radius:50%;padding:0;font-size:20px}
 </style>
 </head>
 <body>
 <main id="auth">
-  <h1>Secure Chat</h1>
-  <p class="s">এনক্রিপ্টেড চ্যাট। মেসেজ পৌঁছানোর পর সার্ভার থেকে মুছে যায়।</p>
-  <input id="u" placeholder="ইউজারনেম (a-z, 0-9, _)" autocomplete="username" autocapitalize="none" spellcheck="false">
-  <input id="p" type="password" placeholder="পাসওয়ার্ড (কমপক্ষে ১০ অক্ষর)" autocomplete="current-password">
-  <div id="ts"></div>
-  <p id="er" role="alert"></p>
-  <div class="row"><button id="li" style="flex:1">লগইন</button><button id="rg" class="g" style="flex:1">নতুন অ্যাকাউন্ট</button></div>
-  <p class="s">পাসওয়ার্ড ভুলে গেলে ফেরত পাওয়ার উপায় নেই।</p>
+  <div class="card">
+    <div class="logo">🔐</div>
+    <h1>Secure Chat</h1>
+    <p class="mu">এন্ড-টু-এন্ড এনক্রিপ্টেড। মেসেজ পৌঁছে গেলে সার্ভার থেকে মুছে যায়।</p>
+    <input id="u" class="in-f" placeholder="ইউজারনেম (a-z, 0-9, _)" autocomplete="username" autocapitalize="none" spellcheck="false">
+    <input id="p" class="in-f" type="password" placeholder="পাসওয়ার্ড (কমপক্ষে ১০ অক্ষর)" autocomplete="current-password">
+    <div id="ts"></div>
+    <p id="er" role="alert"></p>
+    <div class="row"><button id="li" class="btn" style="flex:1">লগইন</button><button id="rg" class="btn g" style="flex:1">নতুন অ্যাকাউন্ট</button></div>
+    <p class="mu">পাসওয়ার্ড ভুলে গেলে অ্যাকাউন্ট ফেরত পাওয়ার উপায় নেই।</p>
+  </div>
 </main>
 
-<main id="app" hidden>
-  <header><b id="who"></b><span id="st"></span><button class="g" id="lo">বের হও</button></header>
-  <section id="home" style="flex:1;display:flex;flex-direction:column;min-height:0">
-    <div style="padding:12px 12px 0" class="row">
-      <input id="nc" placeholder="কার সাথে কথা বলবেন? ইউজারনেম লিখুন" autocapitalize="none" spellcheck="false">
-      <button id="go">শুরু</button>
-    </div>
-    <p id="er2" style="color:var(--rd);margin:4px 12px 0;min-height:1.4em"></p>
+<div id="app" hidden>
+  <aside id="side">
+    <div class="top"><div id="meav"></div><div class="mid"><b id="who"></b><small id="st"></small></div><button class="ic" id="lo" aria-label="বের হও" title="বের হও">⏻</button></div>
+    <div id="new"><input id="nc" class="in-f" placeholder="ইউজারনেম লিখে চ্যাট শুরু করুন" autocapitalize="none" spellcheck="false"><button id="go" class="btn">শুরু</button></div>
+    <p id="er2"></p>
     <div id="list"></div>
+  </aside>
+  <section id="pane">
+    <div id="ph"><div><div style="font-size:48px">💬</div><p>একটি চ্যাট বেছে নিন অথবা নতুন চ্যাট শুরু করুন</p></div></div>
+    <div id="chat" hidden>
+      <div class="top">
+        <button class="ic" id="bk" aria-label="পেছনে">←</button><div id="pav"></div>
+        <div class="mid"><b id="pe"></b><small id="sub"></small></div>
+        <button class="ic" id="sc" aria-label="নিরাপত্তা কোড" title="নিরাপত্তা কোড">🔒</button>
+        <button class="ic" id="bn" aria-label="চ্যাট মুছুন" title="দুই পাশ থেকেই মুছুন">🔥</button>
+      </div>
+      <div id="code" hidden></div>
+      <div id="msgs"></div>
+      <div id="comp"><textarea id="t" class="in-f" rows="1" maxlength="2000" placeholder="মেসেজ লিখুন" autocomplete="off"></textarea><button id="sd" class="btn" aria-label="পাঠান">➤</button></div>
+    </div>
   </section>
-  <section id="chat" hidden style="flex:1;display:flex;flex-direction:column;min-height:0">
-    <header><button class="g" id="bk">←</button><b id="pe"></b><button class="g" id="bn" style="color:var(--rd)">সব মুছে দাও</button></header>
-    <div id="code"></div>
-    <div id="msgs"></div>
-    <footer class="row"><input id="t" maxlength="2000" placeholder="মেসেজ লিখুন" autocomplete="off"><button id="sd">পাঠান</button></footer>
-  </section>
-</main>
+</div>
 
 <script>
 const $=s=>document.querySelector(s),E=new TextEncoder(),D=new TextDecoder();
 const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))),ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const EC={name:'ECDH',namedCurve:'P-256'};
-let me,authK,priv,pubB,ws,cur,tsTok='',chats={},peers={},unread=new Set();
+let me,authK,priv,pubB,ws,cur,readyAt=0,tsTok='',chats={},peers={},unread={},typ={},pend=[],lt=0;
+const rid=()=>b64(crypto.getRandomValues(new Uint8Array(6)));
+const tm=()=>new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+function av(n){const d=document.createElement('div');d.className='av';
+  d.style.background='hsl('+(([...n].reduce((a,c)=>(a*31+c.charCodeAt(0))|0,7)%360+360)%360)+' 38% 36%)';d.textContent=n[0].toUpperCase();return d}
 
 async function derive(pw,n){
   const k=await crypto.subtle.importKey('raw',E.encode(pw),'PBKDF2',false,['deriveBits']);
@@ -83,7 +128,6 @@ async function open(key,s){const[i,c]=s.split('.');return new Uint8Array(await c
 const post=(u,b)=>fetch(u,{method:'POST',body:JSON.stringify(b)});
 const err=t=>$('#er').textContent=t;
 
-// Turnstile (bot check) is shown only when the site key is configured on the server
 fetch('/api/config').then(r=>r.json()).then(c=>{
   if(!c.site)return;
   const s=document.createElement('script');s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
@@ -115,22 +159,27 @@ async function auth(reg){
   $('#li').disabled=$('#rg').disabled=false;
 }
 $('#li').onclick=()=>auth(false);$('#rg').onclick=()=>auth(true);
+$('#p').onkeydown=e=>{if(e.key=='Enter')auth(false)};
 
 function start(){
-  $('#auth').hidden=true;$('#app').hidden=false;$('#who').textContent='@'+me;show();conn();
+  $('#auth').hidden=true;$('#app').hidden=false;
+  $('#who').textContent='@'+me;$('#meav').replaceChildren(av(me));ui();conn();
 }
 function conn(){
   ws=new WebSocket((location.protocol=='https:'?'wss://':'ws://')+location.host+'/ws?u='+me);
-  ws.onopen=()=>ws.send(JSON.stringify({t:'auth',k:authK}));
+  ws.onopen=()=>{pend=[];ws.send(JSON.stringify({t:'auth',k:authK}))};
   ws.onmessage=async e=>{
     const m=JSON.parse(e.data);
-    if(m.t=='ready')$('#st').textContent='● অনলাইন';
+    if(m.t=='ready'){readyAt=Date.now();setSt(true)}
     else if(m.t=='m')await recv(m);
-    else if(m.t=='ack'&&!m.ok&&cur)add(cur,'sy','পাঠানো যায়নি: ব্যবহারকারী পাওয়া যায়নি');
-    else if(m.t=='slow'&&cur)add(cur,'sy','একটু ধীরে পাঠান');
+    else if(m.t=='ack')ackd(m.ok);
+    else if(m.t=='slow'){ackd(false);if(cur)add(cur,'sy','একটু ধীরে পাঠান')}
   };
-  ws.onclose=()=>{if(me){$('#st').textContent='○ সংযোগ নেই';setTimeout(conn,2500)}};
+  ws.onclose=()=>{if(me){setSt(false);setTimeout(conn,2500)}};
 }
+function setSt(on){const s=$('#st');s.textContent=on?'● অনলাইন':'○ সংযোগ হচ্ছে…';s.className=on?'on-line':''}
+function ackd(ok){const m=pend.shift();if(m){m.s=ok?1:-1;if(cur)msgs()}}
+
 async function sk(p){
   if(peers[p])return peers[p];
   const r=await fetch('/api/user/'+p);if(!r.ok)throw 0;
@@ -141,54 +190,110 @@ async function sk(p){
   const code=[...h.slice(0,5)].map(x=>String(x).padStart(3,'0')).join(' ');
   return peers[p]={key,code};
 }
+async function tx(to,o,mo){
+  if(!ws||ws.readyState!=1)return false;
+  const p=await seal((await sk(to)).key,E.encode(JSON.stringify(o)));
+  ws.send(JSON.stringify({t:'send',to,p}));pend.push(mo||null);return true;
+}
 async function recv(m){
   try{
-    const o=JSON.parse(D.decode(await open((await sk(m.f)).key,m.p)));
-    if(o.k=='b'){delete chats[m.f];unread.delete(m.f);if(cur==m.f)show();else list()}
-    else add(m.f,'in',o.x);
+    const f=m.f,o=JSON.parse(D.decode(await open((await sk(f)).key,m.p)));
+    if(o.k=='b'){delete chats[f];delete unread[f];clearTimeout(typ[f]);delete typ[f];if(cur==f)cur=null;ui()}
+    else if(o.k=='t'){
+      if(Date.now()-readyAt<2000)return; // ignore stale typing events queued while offline
+      clearTimeout(typ[f]);typ[f]=setTimeout(()=>{delete typ[f];head();list()},4000);head();list();
+    }
+    else if(o.k=='s'){(chats[f]||[]).forEach(x=>{if(x.d=='out'&&o.i.includes(x.i))x.s=2});if(f==cur)msgs()}
+    else if(o.k=='m'){clearTimeout(typ[f]);delete typ[f];add(f,'in',String(o.x).slice(0,2000),o.i);head()}
   }catch{}
 }
-function add(p,d,x){
-  (chats[p]??=[]).push({d,x});
-  if(p==cur)msgs();else{if(d=='in')unread.add(p);list()}
+function add(p,d,x,i){
+  const m={d,x,i:i||rid(),t:d=='sy'?'':tm(),s:0};(chats[p]??=[]).push(m);
+  if(p==cur){msgs();if(d=='in')seen(p)}else if(d=='in')unread[p]=(unread[p]||0)+1;
+  list();return m;
+}
+function seen(p){ // tell the sender which messages were actually viewed
+  if(p!=cur||document.visibilityState!='visible')return;
+  const ids=(chats[p]||[]).filter(m=>m.d=='in'&&!m.sn).map(m=>(m.sn=1,m.i));
+  if(ids.length)tx(p,{k:'s',i:ids});
 }
 function list(){
   const L=$('#list');L.textContent='';
   const ks=Object.keys(chats);
   if(!ks.length){const p=document.createElement('p');p.className='empty';p.textContent='কোনো চ্যাট নেই। ওপরে ইউজারনেম লিখে শুরু করুন।';L.append(p);return}
-  ks.forEach(k=>{const b=document.createElement('button');b.className='c';b.textContent='@'+k;
-    if(unread.has(k)){const i=document.createElement('i');i.textContent='নতুন';b.append(i)}
-    b.onclick=()=>openChat(k);L.append(b)});
+  ks.forEach(k=>{
+    const b=document.createElement('button');b.className='ci'+(k==cur?' on':'');b.append(av(k));
+    const mid=document.createElement('div');mid.className='mid';
+    const n=document.createElement('b');n.textContent='@'+k;
+    const s=document.createElement('span');
+    const last=chats[k].filter(m=>m.d!='sy').slice(-1)[0];
+    if(typ[k]){s.textContent='টাইপ করছে…';s.className='ty'}
+    else s.textContent=last?(last.d=='out'?'আপনি: ':'')+last.x:'নতুন চ্যাট';
+    mid.append(n,s);b.append(mid);
+    if(unread[k]){const u=document.createElement('em');u.textContent=unread[k];b.append(u)}
+    b.onclick=()=>openChat(k);L.append(b);
+  });
 }
 function msgs(){
   const M=$('#msgs');M.textContent='';
-  (chats[cur]||[]).forEach(m=>{const d=document.createElement('div');d.className='m '+m.d;if(m.d=='sy')d.className='sy';d.textContent=m.x;M.append(d)});
+  const arr=chats[cur]||[];let lo=-1;arr.forEach((m,i)=>{if(m.d=='out')lo=i});
+  arr.forEach((m,i)=>{
+    const d=document.createElement('div');
+    if(m.d=='sy'){d.className='sy';d.textContent=m.x}
+    else{
+      d.className='m '+m.d;
+      const t=document.createElement('span');t.textContent=m.x;
+      const f=document.createElement('small');
+      let s=m.t;
+      if(m.d=='out'){s+=m.s==2?' ✓✓':m.s==1?' ✓':m.s<0?' ✕ পাঠানো যায়নি':' …';if(m.s==2){f.className='seen';if(i==lo)s+=' · দেখেছে'}}
+      f.textContent=s;d.append(t,f);
+    }
+    M.append(d);
+  });
   M.scrollTop=M.scrollHeight;
 }
-function show(){
-  const c=!!cur;$('#home').hidden=c;$('#chat').hidden=!c;
-  if(c){$('#pe').textContent='@'+cur;$('#code').textContent='নিরাপত্তা কোড: '+(peers[cur]?.code||'');msgs()}else list();
+function head(){
+  if(!cur)return;const s=$('#sub');
+  s.textContent=typ[cur]?'টাইপ করছে…':'এনক্রিপ্টেড';s.className=typ[cur]?'ty':'';
+}
+function ui(){
+  $('#app').classList.toggle('chatting',!!cur);
+  $('#chat').hidden=!cur;$('#ph').hidden=!!cur;$('#code').hidden=true;
+  if(cur){$('#pe').textContent='@'+cur;$('#pav').replaceChildren(av(cur));$('#code').textContent='নিরাপত্তা কোড (অপর পাশের সাথে মিলিয়ে নিন): '+(peers[cur]?.code||'');head();msgs()}
+  list();
 }
 async function openChat(p){
   $('#er2').textContent='';
   try{await sk(p)}catch{return $('#er2').textContent='এই নামে কেউ নেই'}
-  chats[p]??=[];unread.delete(p);cur=p;show();
+  chats[p]??=[];delete unread[p];cur=p;ui();seen(p);
 }
 $('#go').onclick=()=>{const n=$('#nc').value.trim().toLowerCase();if(/^[a-z0-9_]{3,20}$/.test(n)&&n!=me){$('#nc').value='';openChat(n)}else $('#er2').textContent='সঠিক ইউজারনেম লিখুন'};
-$('#bk').onclick=()=>{cur=null;show()};
+$('#nc').onkeydown=e=>{if(e.key=='Enter')$('#go').click()};
+$('#bk').onclick=()=>{cur=null;ui()};
+$('#sc').onclick=()=>{$('#code').hidden=!$('#code').hidden};
+
+const T=$('#t');
 async function send(){
-  const t=$('#t').value.trim();if(!t||!cur||ws?.readyState!=1)return;$('#t').value='';
-  const p=await seal((await sk(cur)).key,E.encode(JSON.stringify({k:'m',x:t})));
-  ws.send(JSON.stringify({t:'send',to:cur,p}));add(cur,'out',t);
+  const t=T.value.trim();if(!t||!cur||!ws||ws.readyState!=1)return;
+  T.value='';T.style.height='auto';lt=0;
+  const m=add(cur,'out',t);await tx(cur,{k:'m',x:t,i:m.i},m);
 }
-$('#sd').onclick=send;$('#t').onkeydown=e=>{if(e.key=='Enter')send()};
+$('#sd').onclick=()=>{send();T.focus()};
+T.onkeydown=e=>{if(e.key=='Enter'&&!e.shiftKey&&!matchMedia('(pointer:coarse)').matches){e.preventDefault();send()}};
+T.oninput=()=>{
+  T.style.height='auto';T.style.height=Math.min(T.scrollHeight,120)+'px';
+  if(T.value&&cur&&Date.now()-lt>2500){lt=Date.now();tx(cur,{k:'t'})}
+};
+document.addEventListener('visibilitychange',()=>{if(cur)seen(cur)});
+addEventListener('focus',()=>{if(cur)seen(cur)});
+
 $('#bn').onclick=async()=>{
   if(!confirm('এই চ্যাট আপনার ও অপর পাশের ডিভাইস থেকে মুছে যাবে। নিশ্চিত?'))return;
-  try{const p=await seal((await sk(cur)).key,E.encode('{"k":"b"}'));ws.send(JSON.stringify({t:'send',to:cur,p}))}catch{}
-  delete chats[cur];cur=null;show();
+  const p=cur;try{await tx(p,{k:'b'})}catch{}
+  delete chats[p];cur=null;ui();
 };
 $('#lo').onclick=()=>{
-  const w=ws;me=null;w&&w.close();chats={};peers={};unread.clear();priv=authK=cur=null;
+  const w=ws;me=null;w&&w.close();chats={};peers={};unread={};typ={};pend=[];priv=authK=cur=null;
   $('#app').hidden=true;$('#auth').hidden=false;
 };
 </script>
